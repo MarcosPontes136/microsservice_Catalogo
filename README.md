@@ -1,213 +1,71 @@
-# Microsservice_Catalogo
+# 📦 Microsservice de Catálogo de Produtos
 
-## Overview
+> **Status:** 🚧 **Em Construção** (Work in Progress)
 
-The **Microsservice_Catalogo** is a Java-based microservice built using [Spring Boot](https://spring.io/projects/spring-boot). This service provides functionality to manage catalog items, including details such as price, status, discounts, and more. The database used is designed to support storage of binary image data along with other textual and numeric fields.
+Este projeto é um **Microsserviço** desenvolvido em **Java 17** utilizando o framework **Spring Boot WebFlux**. O objetivo é fornecer uma API **reativa** e de alta performance para gerenciar um catálogo de produtos (preços, status, descontos e imagens).
 
+O projeto segue os princípios da **Clean Architecture** e **Domain-Driven Design (DDD)** para garantir escalabilidade, testabilidade e desacoplamento.
 ---
 
-## Features
+## 🚀 Funcionalidades (Em desenvolvimento)
 
-- Create, read, update, and delete catalog items.
-- Manage item attributes such as price, discounts, and descriptions.
-- Store and retrieve images associated with catalog items.
-- Cross-Origin Resource Sharing (CORS) enabled for `http://localhost:4200`.
-
+- [x] Criar novo produto (`POST`)
+- [x] Listar todos os produtos (`GET`)
+- [x] Buscar produto por nome (`GET`)
+- [x] Remover produto (`DELETE`)
+- [ ] Atualizar produto (`PUT`) - *Em construção*
+- [ ] Upload de imagem em base64
+- [ ] Documentação Swagger/OpenAPI
 ---
 
-## Prerequisites
+## 🛠️ Tecnologias Utilizadas
 
-1. **Java Development Kit (JDK)**: Version 17 or higher.
-2. **Maven**: For dependency management and building the project.
-3. **Database**: Any database supported by Spring Data JPA (e.g., MySQL, PostgreSQL).
-4. **IDE**: IntelliJ IDEA, Eclipse, or any other Java-compatible IDE.
-
+- **Java 17**
+- **Spring Boot WebFlux** (Programação Reativa/Non-blocking)
+- **Spring Data Reactive**
+- **Maven** (Gerenciamento de dependências)
+- **Docker** (Containerização)
+- **Clean Architecture** (Arquitetura Limpa)
 ---
 
-## Database Schema
+## 🏛️ Arquitetura do Projeto
 
-| Column       | Type          | Constraints |
-|--------------|---------------|-------------|
-| ID           | binary(16)    | Primary Key |
-| PRICE        | double        | Not Null    |
-| STATUS       | varchar(50)   |     |
-| DISCOUNTED   | varchar(50)   |     |
-| DISCOUNT     | double        |     |
-| NAME         | varchar(255)  | Not Null    |
-| DESCRIPTION  | text          |     |
-| IMAGE        | mediumblob    |     |
+O projeto está estruturado em camadas para separar as regras de negócio da infraestrutura:
 
+1.  **Domain (Regras de Negócio):**
+    - `model`: Entidades e modelos de domínio (`CatalogoModel`).
+    - `useCase`: Lógica de negócio específica (ex: `CriarProdutoUseCase`).
+    - `port`: Interfaces (contratos) que definem o que o sistema faz.
+2.  **Adapter (Adapters):**
+    - `input`: Controllers REST que recebem as requisições.
+    - `output`: Implementações de infraestrutura (Repositórios, conversões).
+3.  **Config:** Configurações globais (CORS, Swagger, WebFlux).
 ---
 
-## Model
+## 🗄️ Banco de Dados e Modelo
 
-```java
-@Data
-@Entity
-@Table(name = "Product")
-public class CatalogoModel implements Serializable {
-	
-	private static final long serialVersionUID = 1L;
-	
-	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
-	@Column(name = "ID")
-	private UUID id;
-	
-	@Column(name = "PRICE")
-	private Double price;
-	
-	@Column(name = "STATUS")
-	private String status;
-	
-	@Column(name = "DISCOUNTED")
-	private String discounted;
-	
-	@Column(name = "DISCOUNT")
-	private Double discount;
-	
-	@Column(name = "NAME")
-	private String name;
-	
-	@Column(name = "DESCRIPTION")
-	private String description;
-	
-	@Lob
-	@Column(name = "IMAGE", columnDefinition = "MEDIUMBLOB")
-	private byte[] image;
-}
-```
+O sistema utiliza armazenamento para dados textuais, numéricos e binários (imagens).
 
-## Controller
+### Tabela: `Product`
 
-The `CatalogoController` class defines endpoints for the API.
-
+| Coluna       | Tipo          | Descrição                  |
+|--------------|---------------|----------------------------|
+| ID           | binary(16)    | Chave Primária (UUID)      |
+| PRICE        | double        | Preço do produto           |
+| STATUS       | varchar(50)   | Status do produto          |
+| DISCOUNTED   | varchar(50)   | Indica se está em promoção |
+| DISCOUNT     | double        | Valor do desconto          |
+| NAME         | varchar(255)  | Nome do produto            |
+| DESCRIPTION  | text          | Descrição detalhada        |
+| IMAGE        | mediumblob    | Imagem do produto (BLOB)   |
 ---
 
-## Endpoints
+## 📡 Endpoints da API
 
-### Base URL
+A base da URL é: `http://localhost:8080`
 
-```
-POST
-http://<host>:<port>/catalogo
-```
-
-### Endpoints Description
-
-#### 1. Create a Catalog Item
-
+### 1. Criar Produto
 **POST** `/product`
 
-**Request Body:**
-```json
-{
-    "price": 19.99,
-    "status": "sale",
-    "discounted": "discounted",
-    "discount": 5.00,
-    "name": "Sample Item",
-    "description": "A sample catalog item.",
-    "image": "<base64-encoded-image>"
-}
-```
-
-**Response:**
-- `201 Created`: When the item is successfully created.
-- `400 Bad Request`: When validation fails.
-
-#### 2. Get All Catalog Items
-
-**GET** `/products`
-
-**Response:**
-```json
-[
-    {
-        "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-        "price": 19.99,
-        "status": "Available",
-        "discounted": "Yes",
-        "discount": 5.00,
-        "name": "Sample Item",
-        "description": "A sample catalog item.",
-        "image": "<base64-encoded-image>"
-    }
-]
-```
-
-#### 3. Get a Catalog Item by NAME and PRICE
-
-**GET** `/product/name?name=&price=`
-
-**Response:**
-- `200 OK`: Returns the catalog item.
-- `404 Not Found`: When the item does not exist.
-
-#### 4. Update a Catalog Item
-
-**PUT** `/{id}`
-
-**Request Body:**
-```json
-{
-    "price": 25.99,
-    "status": "Out of Stock",
-    "discounted": "No",
-    "discount": 0.00,
-    "name": "Updated Item",
-    "description": "An updated catalog item.",
-    "image": "<base64-encoded-image>"
-}
-```
-
-**Response:**
-- `200 OK`: When the item is successfully updated.
-- `404 Not Found`: When the item does not exist.
-
-#### 5. Delete a Catalog Item
-
-**DELETE** `/{id}`
-
-**Response:**
-- `204 No Content`: When the item is successfully deleted.
-- `404 Not Found`: When the item does not exist.
-
----
-
-## Running the Application
-
-1. Clone the repository:
-    ```bash
-    git clone <repository-url>
-    ```
-
-2. Navigate to the project directory:
-    ```bash
-    cd microsservice_catalogo
-    ```
-
-3. Build the project using Maven:
-    ```bash
-    mvn clean install
-    ```
-
-4. Run the application:
-    ```bash
-    mvn spring-boot:run
-    ```
-
-5. Access the application:
-    ```
-    http://localhost:8080
-    ```
-
----
-
-## License
-
-This project is licensed under the MIT License.
-
-
-
+Cria um novo item no catálogo.
 
