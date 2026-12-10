@@ -3,7 +3,6 @@ package com.microsservice.Catalogo.adapter.input.buscarProduto.buscarTodos;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.microsservice.Catalogo.domain.port.input.buscarProduto.buscarTodos.IBuscarTodosUseCase;
@@ -22,7 +21,6 @@ public class BuscarTodosController implements BuscarTodosSwagger {
         private final IBuscarTodosUseCase iBuscarTodosUseCase;
 
         @Override
-        @GetMapping("/produtos")
         public Mono<ResponseEntity<ResponseApi<List<CatalogoDTO>>>> buscarTodos() {
                 log.info("[buscarTodos] - Iniciando busca de todos os produtos no catálogo");
 
@@ -31,8 +29,7 @@ public class BuscarTodosController implements BuscarTodosSwagger {
                                                 new ResponseApi<>(
                                                                 "[buscarTodos] - Produtos encontrados com sucesso",
                                                                 produtos,
-                                                                true
-                                                )
-                                ));
+                                                                true)))
+                                .doOnError(e -> log.error("[buscarTodos] - Erro ao buscar produtos", e));
         }
 }

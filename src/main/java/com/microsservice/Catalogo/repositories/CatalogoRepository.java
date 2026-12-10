@@ -1,13 +1,15 @@
 package com.microsservice.Catalogo.repositories;
 
-import com.microsservice.Catalogo.domain.model.CatalogoModel;
-import org.springframework.data.r2dbc.repository.Query;
-import org.springframework.data.repository.reactive.ReactiveCrudRepository;
-import reactor.core.publisher.Flux;
-
 import java.util.UUID;
 
-public interface CatalogoRepository  extends ReactiveCrudRepository<CatalogoModel, UUID> {
+import org.springframework.data.r2dbc.repository.Query;
+import org.springframework.data.repository.reactive.ReactiveCrudRepository;
+
+import com.microsservice.Catalogo.domain.model.CatalogoModel;
+
+import reactor.core.publisher.Flux;
+
+public interface CatalogoRepository extends ReactiveCrudRepository<CatalogoModel, UUID> {
 	
     @Query("""
             SELECT *

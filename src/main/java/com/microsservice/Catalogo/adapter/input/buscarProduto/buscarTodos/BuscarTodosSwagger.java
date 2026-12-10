@@ -8,6 +8,8 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+
 import reactor.core.publisher.Mono;
 
 import java.util.List;
@@ -24,5 +26,6 @@ public interface BuscarTodosSwagger {
             @ApiResponse(responseCode = "400", description = "Request error"),
             @ApiResponse(responseCode = "500", description = "Internal server erro"),
     })
+    @GetMapping("/produtos")
     public Mono<ResponseEntity<ResponseApi<List<CatalogoDTO>>>> buscarTodos();
 }

@@ -1,10 +1,8 @@
 package com.microsservice.Catalogo.adapter.input.buscarProduto.buscarPorNome;
 
-import java.io.UnsupportedEncodingException;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -24,19 +22,18 @@ public class BuscarPorNomeController implements BuscarPorNomeSwagger {
         private final IBuscarPorNomeUseCase iBuscarPorNomeUseCase;
 
         @Override
-        @GetMapping("/produtos/nome")
         public Mono<ResponseEntity<ResponseApi<List<CatalogoDTO>>>> buscarPorNome(
                         @RequestParam(required = false) String nome,
-                        @RequestParam(required = false) Double preco) throws UnsupportedEncodingException {
-                log.info("[buscarPorNome] - Iniciando busca de todos os produtos no catálogo");
+                        @RequestParam(required = false) Double preco) {
+
+                log.info("[buscarPorNome] - Iniciando busca de produtos no catálogo");
 
                 return iBuscarPorNomeUseCase.buscarPorNome(nome, preco)
                                 .map(produtos -> ResponseEntity.ok(
                                                 new ResponseApi<>(
                                                                 "[buscarPorNome] - Produtos encontrados com sucesso",
                                                                 produtos,
-                                                                true
-                                                )
-                                ));
+                                                                true)))
+                                .doOnError(e -> log.error("[buscarPorNome] - Erro ao buscar produto", e));
         }
 }
