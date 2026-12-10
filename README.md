@@ -2,7 +2,7 @@
 
 > **Status:** 🚧 **Em Construção** (Work in Progress)
 
-Este projeto é um **Microsserviço** desenvolvido em **Java 17** utilizando o framework **Spring Boot WebFlux**. O objetivo é fornecer uma API **reativa** e de alta performance para gerenciar um catálogo de produtos (preços, status, descontos e imagens).
+Este projeto é um **Microsserviço** desenvolvido em **Java 17** e migrado para **Java 25**  utilizando o framework **Spring Boot WebFlux**. O objetivo é fornecer uma API **reativa** e de alta performance para gerenciar um catálogo de produtos (preços, status, descontos e imagens).
 
 O projeto segue os princípios da **Clean Architecture** e **Domain-Driven Design (DDD)** para garantir escalabilidade, testabilidade e desacoplamento.
 ---
